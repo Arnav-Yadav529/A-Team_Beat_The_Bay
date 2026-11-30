@@ -24,7 +24,28 @@ rmotors = MotorGroup(rmotor_1, rmotor_2, rmotor_3)
 # Intake motor
 intake = Motor(Ports.PORT7, GearSetting.RATIO_18_1)
 
-# Joystick control
+'''
+# Lift motors
+lift_1 = Motor(Ports.PORT(insert port), GearSetting.RATIO_(add ratio))
+lift_2 = Motor(Ports.PORT(insert port), GearSetting.RATIO_(add ratio))
+Add more motors & true args as needed
+lift = MotorGroup(lift_1, lift_2 (add more as needed))
+lift.set_stopping(HOLD)
+lift.set_position(0)
+
+# Lift presets
+def reset():
+    lift.spin_to_position(0, RotationUnits.DEG, False)
+
+def preset_1():
+    lift.spin_to_position((add position), RotationUnits.DEG, False)
+
+def preset_2():
+    lift.spin_to_position(add position), RotationUnits.DEG, False)
+Add more presets as needed
+'''
+
+# User control
 while True:
     # Set up variables for easy access
     fwd_back = controller.axis3.position()
@@ -61,15 +82,25 @@ while True:
     # Intake
     if (intake_in):
         intake.spin(REVERSE, 80, PERCENT)
-        print("poopoo")
 
     elif (intake_out):
         intake.spin(FORWARD, 80, PERCENT)
-        print("pp")
 
     # Safety block
     else:
         intake.stop()
     
-    # Make sure CPU doesn't overload
+    '''
+    # Lift
+    # Reset
+    controller.buttonDown.pressed(reset)
+
+    # Preset 1
+    controller.buttonR1.pressed(preset_1)
+
+    # Preset 2
+    controller.buttonR2.pressed(preset_2)
+    # Add more presets as needed
+    '''
+
     wait(20,MSEC)

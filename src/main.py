@@ -21,29 +21,45 @@ rmotor_3 = Motor(Ports.PORT6, GearSetting.RATIO_6_1)
 
 rmotors = MotorGroup(rmotor_1, rmotor_2, rmotor_3)
 
-# Intake motor
-intake = Motor(Ports.PORT7, GearSetting.RATIO_18_1)
+# Claw
+claw = Pneumatics(brain.three_wire_port.a)
 
-'''
+# Toggle
+toggle = Pneumatics(brain.three_wire_port.b)
+
+
 # Lift motors
-lift_1 = Motor(Ports.PORT(insert port), GearSetting.RATIO_(add ratio))
-lift_2 = Motor(Ports.PORT(insert port), GearSetting.RATIO_(add ratio))
-Add more motors & true args as needed
-lift = MotorGroup(lift_1, lift_2 (add more as needed))
+lift_1 = Motor(Ports.PORT10, GearSetting.RATIO_6_1)
+lift_2 = Motor(Ports.PORT11, GearSetting.RATIO_6_1)
+lift = MotorGroup(lift_1, lift_2)
 lift.set_stopping(HOLD)
 lift.set_position(0)
 
-# Lift presets
-def reset():
-    lift.spin_to_position(0, RotationUnits.DEG, False)
-
-def preset_1():
-    lift.spin_to_position((add position), RotationUnits.DEG, False)
-
-def preset_2():
-    lift.spin_to_position(add position), RotationUnits.DEG, False)
-Add more presets as needed
+# Lift functions
 '''
+def raise():
+    lift.spin_to_position((insert max_height), RotationUnits.DEG, False)
+'''
+
+def lower():
+    lift.spin(REVERSE, 30, VelocityUnits.PERCENT)
+
+def stop():
+    lift.stop()
+
+# Claw functions
+def open_claw():
+    claw.open()
+
+def close_claw():
+    claw.close()
+
+# Toggle functions
+def open_toggle():
+    toggle.open()
+
+def close_toggle():
+    toggle.close()
 
 # User control
 while True:
@@ -51,8 +67,6 @@ while True:
     fwd_back = controller.axis3.position()
     left_right = controller.axis4.position()
 
-    intake_out = controller.buttonL1.pressing()
-    intake_in = controller.buttonL2.pressing()
     
     # Backward
     if (fwd_back < -10):
@@ -78,29 +92,30 @@ while True:
     else:
         lmotors.stop()
         rmotors.stop()
-
-    # Intake
-    if (intake_in):
-        intake.spin(REVERSE, 80, PERCENT)
-
-    elif (intake_out):
-        intake.spin(FORWARD, 80, PERCENT)
-
-    # Safety block
-    else:
-        intake.stop()
     
-    '''
     # Lift
-    # Reset
-    controller.buttonDown.pressed(reset)
-
-    # Preset 1
-    controller.buttonR1.pressed(preset_1)
-
-    # Preset 2
-    controller.buttonR2.pressed(preset_2)
-    # Add more presets as needed
     '''
+    # Raise
+    controller.buttonL1.pressed(raise)
+    '''
+    # Lower
+    controller.buttonL2.pressed(lower)
+
+    # Stop
+    controller.buttonA.pressed(stop)
+
+    # Claw
+    # Open
+    controller.buttonR1.pressed(open_claw)
+
+    # Close
+    controller.buttonR2.pressed(close_claw)
+
+    # Toggle
+    # Open
+    controller.buttonX.pressed(open_toggle)
+
+    # Close
+    controller.buttonB.pressed(close_toggle)
 
     wait(20,MSEC)

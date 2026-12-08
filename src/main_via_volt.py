@@ -80,8 +80,8 @@ while True:
         left_volts *= scale
         right_volts *= scale
 
-    lmotors.spin(FORWARD, left_volts, VOLTS)
-    rmotors.spin(FORWARD, right_volts, VOLTS)
+    lmotors.spin(FORWARD, left_volts, VOLT)
+    rmotors.spin(FORWARD, right_volts, VOLT)
     
     # Lift
     '''

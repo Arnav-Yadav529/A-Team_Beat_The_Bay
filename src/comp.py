@@ -28,15 +28,15 @@ claw = Pneumatics(brain.three_wire_port.a)
 toggle = Pneumatics(brain.three_wire_port.b)
 
 # Lift motors
-lift_1 = Motor(Ports.PORT10, GearSetting.RATIO_36_1)
-lift_2 = Motor(Ports.PORT11, GearSetting.RATIO_36_1, True)
+lift_1 = Motor(Ports.PORT10, GearSetting.RATIO_18_1)
+lift_2 = Motor(Ports.PORT11, GearSetting.RATIO_18_1, True)
 lift = MotorGroup(lift_1, lift_2)
 lift.set_stopping(HOLD)
 lift.set_position(0, DEGREES)
 
 # Lift functions
 def raise_lift():
-    lift.spin_to_position(10, TURNS, 50, VelocityUnits.PERCENT, wait = False)
+    lift.spin_to_position(2, TURNS, 50, VelocityUnits.PERCENT, wait = False)
 
 def lower():
     lift.spin_to_position(-1, TURNS, 30, VelocityUnits.PERCENT, wait = False)

@@ -75,7 +75,7 @@ controller.buttonB.pressed(close_toggle)
 while True:
     # Set up variables for easy access
     fwd_back = controller.axis3.position()
-    left_right = -controller.axis4.position()
+    left_right = -controller.axis1.position()
 
     fwd_volts = fwd_back * 0.12
     turn_volts = left_right * 0.04

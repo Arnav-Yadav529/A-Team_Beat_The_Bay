@@ -31,20 +31,19 @@ toggle = Pneumatics(brain.three_wire_port.b)
 
 # Lift motors
 lift_1 = Motor(Ports.PORT10, GearSetting.RATIO_6_1)
-lift_2 = Motor(Ports.PORT11, GearSetting.RATIO_6_1)
+lift_2 = Motor(Ports.PORT11, GearSetting.RATIO_6_1, True)
 lift = MotorGroup(lift_1, lift_2)
 lift.set_stopping(HOLD)
-lift.set_position(0)
+lift.set_position(0, DEGREES)
 
 # Lift functions
-'''
-def raise():
-    lift.spin_to_position((insert max_height), RotationUnits.DEG, False)
-'''
+
+def raise_lift():
+    lift.spin_to_position(5, TURNS, 50, VelocityUnits.PERCENT, wait = False)
 
 def lower():
-    lift.spin(REVERSE, 30, VelocityUnits.PERCENT)
-
+    lift.spin_to_position(-1, TURNS, 30, VelocityUnits.PERCENT, wait = False)
+    
 def stop():
     lift.stop()
 
@@ -62,14 +61,29 @@ def open_toggle():
 def close_toggle():
     toggle.close()
 
+
+# Register button callbacks once
+controller.buttonL1.pressed(raise_lift)
+controller.buttonL2.pressed(lower)
+controller.buttonA.pressed(stop)
+controller.buttonR1.pressed(open_claw)
+controller.buttonR2.pressed(close_claw)
+controller.buttonX.pressed(open_toggle)
+controller.buttonB.pressed(close_toggle)
+
 # User control
 while True:
     # Set up variables for easy access
     fwd_back = controller.axis3.position()
-    left_right = controller.axis4.position()
+    left_right = -controller.axis4.position()
 
     fwd_volts = fwd_back * 0.12
     turn_volts = left_right * 0.12
+
+    if abs(fwd_volts) < 0.25:
+        fwd_volts = 0
+    if abs(turn_volts) < 0.25:
+        turn_volts = 0
 
     left_volts = fwd_volts + turn_volts
     right_volts = fwd_volts - turn_volts
@@ -80,32 +94,7 @@ while True:
         left_volts *= scale
         right_volts *= scale
 
-    lmotors.spin(FORWARD, left_volts, VOLTS)
-    rmotors.spin(FORWARD, right_volts, VOLTS)
+    lmotors.spin(REVERSE, left_volts, VOLT)
+    rmotors.spin(REVERSE, right_volts, VOLT)
     
-    # Lift
-    '''
-    # Raise
-    controller.buttonL1.pressed(raise)
-    '''
-    # Lower
-    controller.buttonL2.pressed(lower)
-
-    # Stop
-    controller.buttonA.pressed(stop)
-
-    # Claw
-    # Open
-    controller.buttonR1.pressed(open_claw)
-
-    # Close
-    controller.buttonR2.pressed(close_claw)
-
-    # Toggle
-    # Open
-    controller.buttonX.pressed(open_toggle)
-
-    # Close
-    controller.buttonB.pressed(close_toggle)
-
     wait(20,MSEC)

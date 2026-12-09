@@ -1,5 +1,5 @@
 # Ignore local VS Code settings and VEX extension caches
-.vscode/
+# .vscode/
 build/
 bin/
 

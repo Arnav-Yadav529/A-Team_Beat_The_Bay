@@ -30,8 +30,8 @@ toggle = Pneumatics(brain.three_wire_port.b)
 
 
 # Lift motors
-lift_1 = Motor(Ports.PORT10, GearSetting.RATIO_6_1)
-lift_2 = Motor(Ports.PORT11, GearSetting.RATIO_6_1, True)
+lift_1 = Motor(Ports.PORT10, GearSetting.RATIO_36_1)
+lift_2 = Motor(Ports.PORT11, GearSetting.RATIO_36_1, True)
 lift = MotorGroup(lift_1, lift_2)
 lift.set_stopping(HOLD)
 lift.set_position(0, DEGREES)
@@ -39,10 +39,10 @@ lift.set_position(0, DEGREES)
 # Lift functions
 
 def raise_lift():
-    lift.spin_to_position(5, TURNS, 50, VelocityUnits.PERCENT, wait = False)
+    lift.spin_to_position(6, TURNS, 50, VelocityUnits.PERCENT, wait = False)
 
 def lower():
-    lift.spin_to_position(-1, TURNS, 30, VelocityUnits.PERCENT, wait = False)
+    lift.spin_to_position(-2, TURNS, 30, VelocityUnits.PERCENT, wait = False)
     
 def stop():
     lift.stop()
@@ -78,7 +78,7 @@ while True:
     left_right = -controller.axis1.position()
 
     fwd_volts = fwd_back * 0.12
-    turn_volts = left_right * 0.04
+    turn_volts = left_right * 0.06
 
     if abs(fwd_volts) < 0.25:
         fwd_volts = 0

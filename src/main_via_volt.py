@@ -39,10 +39,10 @@ lift.set_position(0, DEGREES)
 # Lift functions
 
 def raise_lift():
-    lift.spin_to_position(6, TURNS, 50, VelocityUnits.PERCENT, wait = False)
+    lift.spin_to_position(2, TURNS, 50, VelocityUnits.PERCENT, wait = False)
 
 def lower():
-    lift.spin_to_position(-2, TURNS, 30, VelocityUnits.PERCENT, wait = False)
+    lift.spin_to_position(-1, TURNS, 30, VelocityUnits.PERCENT, wait = False)
     
 def stop():
     lift.stop()

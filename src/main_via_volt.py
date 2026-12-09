@@ -78,7 +78,7 @@ while True:
     left_right = -controller.axis4.position()
 
     fwd_volts = fwd_back * 0.12
-    turn_volts = left_right * 0.12
+    turn_volts = left_right * 0.04
 
     if abs(fwd_volts) < 0.25:
         fwd_volts = 0
@@ -88,11 +88,11 @@ while True:
     left_volts = fwd_volts + turn_volts
     right_volts = fwd_volts - turn_volts
 
-    max_voltage = max(abs(left_volts), abs(right_volts))
-    if max_voltage > 12:
-        scale = 12 / max_voltage
-        left_volts *= scale
-        right_volts *= scale
+    # max_voltage = max(abs(left_volts), abs(right_volts))
+    # if max_voltage > 12:
+    #     scale = 12 / max_voltage
+    #     left_volts *= scale
+    #     right_volts *= scale
 
     lmotors.spin(REVERSE, left_volts, VOLT)
     rmotors.spin(REVERSE, right_volts, VOLT)

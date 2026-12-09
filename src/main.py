@@ -36,13 +36,11 @@ lift.set_stopping(HOLD)
 lift.set_position(0)
 
 # Lift functions
-'''
-def raise():
-    lift.spin_to_position((insert max_height), RotationUnits.DEG, False)
-'''
+def raise_lift():
+    lift.spin_to_position(5, TURNS, 50, VelocityUnits.PERCENT, wait = False)
 
 def lower():
-    lift.spin(REVERSE, 30, VelocityUnits.PERCENT)
+    lift.spin_to_position(-1, TURNS, 30, VelocityUnits.PERCENT, wait = False)
 
 def stop():
     lift.stop()
@@ -94,10 +92,9 @@ while True:
         rmotors.stop()
     
     # Lift
-    '''
     # Raise
-    controller.buttonL1.pressed(raise)
-    '''
+    controller.buttonL1.pressed(raise_lift)
+
     # Lower
     controller.buttonL2.pressed(lower)
 

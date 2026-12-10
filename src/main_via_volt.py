@@ -34,6 +34,7 @@ lift_1 = Motor(Ports.PORT10, GearSetting.RATIO_18_1)
 lift_2 = Motor(Ports.PORT11, GearSetting.RATIO_18_1, True)
 lift = MotorGroup(lift_1, lift_2)
 lift.set_stopping(HOLD)
+lift.set_timeout(1, SECONDS)
 lift.set_position(0, DEGREES)
 
 # Lift functions
@@ -44,6 +45,7 @@ def raise_lift():
 def lower():
     lift.spin_to_position(-1, TURNS, 30, VelocityUnits.PERCENT, wait = False)
     
+    
 def stop():
     lift.stop()
 
@@ -53,6 +55,7 @@ def open_claw():
 
 def close_claw():
     claw.close()
+    lift.spin_for(FORWARD,0.1, TURNS)
 
 # Toggle functions
 def open_toggle():

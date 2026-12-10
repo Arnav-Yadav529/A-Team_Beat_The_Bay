@@ -1,8 +1,8 @@
 # Ignore local VS Code settings and VEX extension caches
-# .vscode/
+.vscode/
 build/
 bin/
-.vscode/settings.json
 # Ignore system files
 .DS_Store
 Thumbs.db
+.vscode/settings.json
